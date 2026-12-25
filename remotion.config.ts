@@ -7,5 +7,6 @@ Config.setCodec('h264');
 Config.setCrf(16);
 Config.setPixelFormat('yuv420p');
 Config.setColorSpace('bt709');
-Config.setMuted(true);
+Config.setMuted(false);
+Config.setChromiumOpenGlRenderer('angle'); // the 3D scenes need the graphics card
 Config.setOverwriteOutput(true);

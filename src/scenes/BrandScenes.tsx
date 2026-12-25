@@ -1,66 +1,76 @@
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
-import { Transition } from '../components/Transition';
-import { hasAsset, sceneEnd, sceneStart, type Scene } from '../config/film';
-import { clamp, color, ease, fontFamily, TRANSITION, type Layout } from '../config/theme';
+import { AbsoluteFill, Img, staticFile, useCurrentFrame } from 'remotion';
+import { RisingWords } from '../components/TextReveal';
+import type { Shot } from '../config/film';
+import { color, ease, easeInOut, fontFamily, mix, step, useLayout } from '../config/theme';
 
-type FileProps = { asset: string; width: number; height: number; dark?: boolean };
+/** The app's own icon. A single light passes over it; nothing is redrawn. */
+const AppIcon = ({ size, shine }: { size: number; shine: number }) => (
+  <div style={{ position: 'relative', width: size, height: size, borderRadius: size * 0.225, overflow: 'hidden', boxShadow: `0 ${size * 0.16}px ${size * 0.36}px #0009, 0 0 ${size * 0.55}px #F4CA7838` }}>
+    <Img src={staticFile('local/app-icon.png')} style={{ width: size, height: size }} />
+    <AbsoluteFill style={{ background: `linear-gradient(115deg, transparent ${shine - 26}%, #fff9 ${shine}%, transparent ${shine + 20}%)` }} />
+  </div>
+);
 
-/** Brand file, or a dashed box naming the missing file. The logo is never redrawn. */
-const BrandFile = ({ asset, width, height, dark = false }: FileProps) =>
-  hasAsset(asset) ? (
-    <Img src={staticFile(asset)} style={{ width, height, objectFit: 'contain' }} />
-  ) : (
-    <div style={{ width, height, boxSizing: 'border-box', border: `3px dashed ${dark ? color.darkGold : color.gold}`, borderRadius: 24, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily, fontSize: 24, lineHeight: 1.3, color: dark ? color.darkInk : color.ink }}>
-      Dosya bekleniyor<br />{asset.split('/')[1]}
-    </div>
+const Halo = ({ x, y, p }: { x: number; y: number; p: number }) => {
+  const { W, H } = useLayout();
+  return (
+    <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
+      {[0, 1, 2].map((i) => {
+        const q = Math.max(0, Math.min(1, p * 1.5 - i * 0.2));
+        return <circle key={i} cx={x} cy={y} r={mix(120, 330 + i * 150, ease(q))} fill="none" stroke={color.darkGold} strokeOpacity={(1 - q) * 0.75} strokeWidth={2.5} />;
+      })}
+    </svg>
   );
-
-const useStep = () => {
-  const frame = useCurrentFrame();
-  return (from: number, to: number) => interpolate(frame, [from, to], [0, 1], { ...clamp, easing: ease });
 };
 
-export const Opening = ({ scene, layout }: { scene: Scene; layout: Layout }) => {
-  const frame = useCurrentFrame();
-  const step = useStep();
-  const second = scene.shots[1]!;
-  const length = sceneEnd(scene) - sceneStart(scene);
-  const s = second.from;
-  const icon = step(24, 70);
-  const move = step(s, s + 24);
-  const name = step(s + 6, s + 26);
-  const line = step(s + 18, s + 36);
-  const portrait = layout === 'portrait';
-  const light = interpolate(frame, [0, 110], [-40, 140], clamp);
-  const out = interpolate(frame, [length - TRANSITION, length - 1], [1, 0], clamp);
+export const Opening = ({ shot }: { shot: Shot }) => {
+  const f = useCurrentFrame();
+  const { W, H, portrait, pick } = useLayout();
+  const show = step(f, 26, 78);
+  const move = step(f, 112, 146, easeInOut);
+  const size = pick(280, 320);
+  const x = pick(mix(W / 2, W * 0.276, move), W / 2);
+  const y = pick(H * 0.463, mix(H * 0.46, H * 0.36, move));
+  const line = step(f, 150, 176);
+  const camera = 1 + step(f, 0, 240, (t) => t) * 0.05;
   return (
-    <AbsoluteFill style={{ fontFamily }}>
-      <AbsoluteFill style={{ background: `linear-gradient(105deg, transparent ${light - 34}%, ${color.softGold}99 ${light}%, transparent ${light + 34}%)` }} />
-      <AbsoluteFill style={{ opacity: out }}>
-        <div style={{ position: 'absolute', left: '50%', top: '50%', opacity: icon, transform: `translate(-50%, -50%) translate(${portrait ? 0 : move * -430}px, ${portrait ? move * -230 : 0}px) scale(${0.94 + icon * 0.06})` }}>
-          <BrandFile asset={scene.shots[0]!.assets[0]!} width={300} height={300} />
+    <AbsoluteFill style={{ fontFamily, transform: `scale(${camera})` }}>
+      <AbsoluteFill style={{ opacity: step(f, 0, 50), background: `radial-gradient(circle at ${x}px ${y}px, #F4CA7840, transparent ${pick(30, 34)}%)` }} />
+      <Halo x={x} y={y} p={step(f, 30, 116, (t) => t)} />
+      <div style={{ position: 'absolute', left: x - size / 2, top: y - size / 2, opacity: step(f, 26, 50), transform: `scale(${mix(0.7, 1, show)})`, filter: `blur(${(1 - show) * 14}px)` }}>
+        <AppIcon size={size} shine={mix(-40, 150, step(f, 54, 112, easeInOut))} />
+      </div>
+      <div lang="tr" style={{ position: 'absolute', ...(portrait ? { left: 60, right: 60, top: H * 0.485, textAlign: 'center' } : { left: W * 0.385, top: y, translate: '0 -50%' }) }}>
+        <div style={{ fontSize: pick(200, 190), fontWeight: 800, lineHeight: 1.12, letterSpacing: '-0.03em', color: color.darkInk }}>
+          <RisingWords text={shot.title} start={128} />
         </div>
-        <div style={{ position: 'absolute', ...(portrait ? { left: 72, right: 72, top: 940, textAlign: 'center' } : { left: 750, right: 96, top: '50%', transform: 'translateY(-50%)' }) }}>
-          <div lang="tr" style={{ color: color.ink, fontSize: portrait ? 150 : 170, fontWeight: 800, lineHeight: 1.1, opacity: name, transform: `translateY(${(1 - name) * 26}px)` }}>{second.title}</div>
-          <div lang="tr" style={{ color: color.muted, fontSize: 46, lineHeight: 1.35, marginTop: 14, opacity: line, transform: `translateY(${(1 - line) * 20}px)` }}>{second.sub}</div>
-        </div>
-      </AbsoluteFill>
-      <Transition kind="sweep" length={length} />
+        <div style={{ fontSize: pick(48, 50), lineHeight: 1.35, marginTop: 10, color: color.darkMuted, opacity: line, transform: `translateY(${(1 - line) * 18}px)` }}>{shot.sub}</div>
+      </div>
     </AbsoluteFill>
   );
 };
 
-/** All movement ends within 60 frames, then the frame holds for four seconds. */
-export const Closing = ({ scene }: { scene: Scene; layout: Layout }) => {
-  const step = useStep();
-  const shot = scene.shots[0]!;
-  const reveal = (p: number) => ({ opacity: p, transform: `translateY(${(1 - p) * 26}px)` });
+/** All movement ends within 60 frames; the last four seconds hold still. */
+export const Closing = ({ shot }: { shot: Shot }) => {
+  const f = useCurrentFrame();
+  const { W, H, pick } = useLayout();
+  const size = pick(270, 330);
+  const y = H * pick(0.33, 0.37);
+  const show = step(f, 6, 40);
+  const line = step(f, 34, 58);
   return (
-    <AbsoluteFill style={{ fontFamily, color: color.darkInk, alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
-      <div style={reveal(step(0, 28))}><BrandFile dark asset={shot.assets[0]!} width={240} height={240} /></div>
-      <div lang="tr" style={{ ...reveal(step(8, 36)), fontSize: 150, fontWeight: 800, lineHeight: 1.1, marginTop: 34 }}>{shot.title}</div>
-      <div lang="tr" style={{ ...reveal(step(18, 46)), fontSize: 50, lineHeight: 1.35, marginTop: 14, color: color.darkMuted }}>{shot.sub}</div>
-      <div style={{ ...reveal(step(28, 58)), marginTop: 46 }}><BrandFile dark asset={shot.assets[1]!} width={420} height={125} /></div>
+    <AbsoluteFill style={{ fontFamily, textAlign: 'center' }}>
+      <AbsoluteFill style={{ opacity: show, background: `radial-gradient(circle at 50% ${y}px, #F4CA7845, transparent ${pick(32, 36)}%)` }} />
+      <Halo x={W / 2} y={y} p={step(f, 6, 58, (t) => t)} />
+      <div style={{ position: 'absolute', left: W / 2 - size / 2, top: y - size / 2, opacity: step(f, 6, 22), transform: `scale(${mix(0.8, 1, show)})` }}>
+        <AppIcon size={size} shine={mix(-40, 150, step(f, 14, 58, easeInOut))} />
+      </div>
+      <div lang="tr" style={{ position: 'absolute', left: 0, right: 0, top: y + size / 2 + pick(34, 60) }}>
+        <div style={{ fontSize: pick(170, 190), fontWeight: 800, lineHeight: 1.12, letterSpacing: '-0.03em', color: color.darkInk }}>
+          <RisingWords text={shot.title} start={18} />
+        </div>
+        <div style={{ fontSize: pick(54, 58), fontWeight: 400, lineHeight: 1.35, marginTop: 14, color: color.darkGold, opacity: line, transform: `translateY(${(1 - line) * 18}px)` }}>{shot.sub}</div>
+      </div>
     </AbsoluteFill>
   );
 };
