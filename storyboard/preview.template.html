@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yolnâme launch film – storyboard preview</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 Roboto, system-ui, sans-serif; color: #171A1C; background: #ECEEF0; }
+main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+p { margin: 0 0 14px; color: #575F65; }
+/* Sizes inside the stage use cqw: 1cqw = 1% of the film's width. */
+#stage { position: relative; container-type: inline-size; aspect-ratio: 16/9; overflow: hidden; background: linear-gradient(#fff, #F7F8F9); border-radius: 8px; }
+#stage.dark { background: linear-gradient(#080A0D, #15191D); color: #FAF7EF; }
+#stage.portrait { aspect-ratio: 9/16; width: min(100%, 420px); margin: 0 auto; }
+#phone { position: absolute; top: 7.4%; height: 85.2%; aspect-ratio: 1080/2340; left: 61%; border: .45cqw solid #1b1d20; border-radius: 2.4cqw; overflow: hidden; background: #fff; box-shadow: 0 2cqw 4cqw #0003; }
+.left #phone { left: 14%; }
+#phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+#wait { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8%; font-size: 1.15cqw; overflow-wrap: anywhere; color: #171A1C; background: repeating-linear-gradient(45deg, #F5F6F7 0 1cqw, #E9E4D9 1cqw 2cqw); }
+#text { position: absolute; left: 5%; width: 50%; top: 50%; transform: translateY(-50%); }
+.left #text { left: 45%; }
+#t { font-size: 4.4cqw; line-height: 1.15; font-weight: 800; }
+#s { font-size: 2.1cqw; margin-top: 1cqw; }
+#n { font-size: 1.3cqw; margin-top: 2cqw; }
+.brand #phone { display: none; }
+.brand #text { left: 5%; width: 90%; text-align: center; }
+.portrait #phone { left: 50%; transform: translateX(-50%); top: 19%; height: 69.8%; border-width: .8cqw; border-radius: 5cqw; }
+.portrait #wait { font-size: 2.6cqw; }
+.portrait #text { left: 6.7%; width: 86.6%; top: 8.4%; transform: none; text-align: center; }
+.portrait.brand #text { top: 45%; }
+.portrait #t { font-size: 7cqw; } .portrait #s { font-size: 3.5cqw; } .portrait #n { font-size: 2.5cqw; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+.bar input { flex: 1 1 260px; accent-color: #C7932D; }
+button { font: inherit; min-height: 40px; padding: 6px 16px; border: 1px solid #8b9299; border-radius: 6px; background: #fff; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid #785315; outline-offset: 2px; }
+#time { font-variant-numeric: tabular-nums; min-width: 170px; }
+#info { background: #fff; border-radius: 8px; padding: 14px 16px; min-height: 120px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 20px; }
+td, th { text-align: left; padding: 8px 10px; border-bottom: 1px solid #E1E4E7; vertical-align: top; }
+td button { min-height: 32px; padding: 2px 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.now { background: #FFF3D6; }
+.pending { font-weight: 700; color: #8A3B12; }
+</style>
+</head>
+<body>
+<main>
+<h1>Yolnâme launch film – storyboard preview</h1>
+<p>Timing and layout sketch, not final animation. Pictures are temporary reference captures loaded from the folder beside the repository. Striped phones are features with no capture yet.</p>
+<div id="stage"><div id="phone"><img id="img" alt=""><div id="wait"></div></div><div id="text"><div id="t" lang="tr"></div><div id="s" lang="tr"></div><div id="n" lang="tr"></div></div></div>
+<div class="bar">
+<button id="play">Play</button>
+<input id="seek" type="range" min="0" step="1" value="0" aria-label="Frame">
+<span id="time"></span>
+<button id="shape">Show portrait</button>
+</div>
+<div id="info"></div>
+<div class="scroll"><table><thead><tr><th>Start</th><th>Scene</th><th>Title</th><th>Features</th><th>Capture</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<script>
+const plan = __PLAN__;
+const $ = (id) => document.getElementById(id);
+const shots = plan.scenes.flatMap((s, i) => s.shots.map((x) => ({ ...x, scene: s, left: i % 2 === 0 })));
+const words = { retake: 'Verified, retake needed', pending: 'Pending', brand: 'Brand file needed' };
+const fade = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1;
+let frame = 0, playing = false, last = 0, current = null;
+$('seek').max = plan.totalFrames - 1;
+
+const rows = shots.map((x) => {
+  const tr = document.createElement('tr');
+  const b = document.createElement('button');
+  b.textContent = (x.from / plan.fps).toFixed(1) + ' s';
+  b.onclick = () => { frame = x.from + 12; draw(); };
+  tr.insertCell().append(b);
+  for (const v of [x.scene.id + ' ' + x.scene.title, x.title || '–', x.features.join(', ') || '–', words[x.status]]) tr.insertCell().textContent = v;
+  if (x.status === 'pending') tr.lastChild.className = 'pending';
+  $('rows').append(tr);
+  return tr;
+});
+
+function placeholder(x) {
+  $('img').style.display = 'none';
+  $('wait').style.display = 'flex';
+  $('wait').textContent = 'Capture pending: ' + x.assets.join(', ');
+}
+$('img').onerror = () => placeholder(current);
+
+function show(x) {
+  current = x;
+  const c = $('stage').classList;
+  c.toggle('brand', x.status === 'brand');
+  c.toggle('left', x.left);
+  c.toggle('dark', x.from >= 3345);
+  $('t').textContent = x.title;
+  $('s').textContent = x.sub;
+  $('n').textContent = x.note || '';
+  if (x.ref) {
+    $('wait').style.display = 'none';
+    $('img').style.display = 'block';
+    $('img').src = '../../' + x.ref;
+  } else placeholder(x);
+  $('info').replaceChildren(...[
+    'Scene ' + x.scene.id + ' – ' + x.scene.title + ' · frames ' + x.from + '–' + x.to + ' · ' + words[x.status],
+    x.action, 'Assets: ' + x.assets.join(', '), 'Scene ends with: ' + x.scene.transition
+  ].map((v) => Object.assign(document.createElement('div'), { textContent: v })));
+  rows.forEach((r, i) => r.classList.toggle('now', shots[i] === x));
+}
+
+function draw() {
+  const f = Math.floor(frame);
+  const x = shots.find((s) => f >= s.from && f <= s.to);
+  if (x !== current) show(x);
+  const end = x.to === plan.totalFrames - 1 ? 1 : (x.to - f) / 8;
+  $('text').style.opacity = fade ? Math.max(0, Math.min(1, (f - x.from) / 12, end)) : 1;
+  $('seek').value = f;
+  $('time').textContent = (f / plan.fps).toFixed(1) + ' s · frame ' + f;
+}
+function tick(now) {
+  if (!playing) return;
+  frame += (now - last) / 1000 * plan.fps;
+  last = now;
+  if (frame >= plan.totalFrames - 1) { frame = plan.totalFrames - 1; setPlaying(false); }
+  draw();
+  if (playing) requestAnimationFrame(tick);
+}
+function setPlaying(v) {
+  playing = v;
+  $('play').textContent = v ? 'Pause' : 'Play';
+  if (v) { last = performance.now(); requestAnimationFrame(tick); }
+}
+$('play').onclick = () => {
+  if (!playing && frame >= plan.totalFrames - 1) frame = 0;
+  setPlaying(!playing);
+};
+$('seek').oninput = (e) => { frame = Number(e.target.value); draw(); };
+$('shape').onclick = () => {
+  const p = $('stage').classList.toggle('portrait');
+  $('shape').textContent = p ? 'Show landscape' : 'Show portrait';
+};
+frame = 252;
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "name": "yolname-motion-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "storyboard": "node storyboard/build.mjs",
+    "assets": "node scripts/assets.mjs",
+    "assets:final": "node scripts/assets.mjs --final",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run storyboard && npm run assets && npm run typecheck",
+    "build": "npm run check && remotion bundle src/index.ts --out-dir=out/bundle",
+    "draft:landscape": "npm run check && remotion render src/index.ts launch-landscape renders/draft-landscape.mp4 --scale=0.5",
+    "draft:portrait": "npm run check && remotion render src/index.ts launch-portrait renders/draft-portrait.mp4 --scale=0.5",
+    "render:landscape": "npm run check && npm run assets:final && remotion render src/index.ts launch-landscape renders/yolname-launch-landscape.mp4",
+    "render:portrait": "npm run check && npm run assets:final && remotion render src/index.ts launch-portrait renders/yolname-launch-portrait.mp4",
+    "stills": "npm run check && node scripts/stills.mjs"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-arabic": "5.3.1",
+    "@fontsource/roboto": "5.3.1",
+    "@remotion/cli": "4.0.551",
+    "@remotion/layout-utils": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.1.2"
+  }
+}
