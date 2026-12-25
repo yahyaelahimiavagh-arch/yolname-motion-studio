@@ -1,25 +1,14 @@
 import raw from '../../storyboard/scenes.json';
-import found from './available-assets.json';
 
-export type Shot = {
-  from: number;
-  to: number;
-  title: string;
-  sub: string;
-  note?: string;
-  assets: string[];
-  features: string[];
-  status: 'retake' | 'pending' | 'brand';
-};
-export type Scene = { id: string; title: string; transition: string; shots: Shot[] };
+export type Shot = { from: number; to: number; title: string; sub: string; note?: string; features: string[] };
+export type Scene = { id: string; title: string; shots: Shot[] };
 export type Film = { fps: number; totalFrames: number; language: string; scenes: Scene[] };
 
-/** The approved storyboard is the only source of timing, captions and assets. */
+/** The approved storyboard is the only source of timing and captions. */
 export const film = raw as Film;
 
-const available: Record<string, { seconds?: number }> = found;
-export const hasAsset = (path: string) => path in available;
-export const videoSeconds = (path: string) => available[path]?.seconds ?? 0;
-
-export const sceneStart = (s: Scene) => s.shots[0]!.from;
-export const sceneEnd = (s: Scene) => s.shots[s.shots.length - 1]!.to + 1;
+/** Scene 01 plays as one continuous shot; every other shot stands alone. */
+export const shots: Shot[] = film.scenes.flatMap((s) =>
+  s.id === '01' ? [{ ...s.shots[1]!, from: 0 }] : s.shots,
+);
+export const lengthOf = (s: Shot) => s.to - s.from + 1;

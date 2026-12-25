@@ -10,3 +10,4 @@ renders/*
 !renders/.gitkeep
 *.log
 .DS_Store
+assets/local/

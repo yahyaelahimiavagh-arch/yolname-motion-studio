@@ -1,39 +1,41 @@
-import type { Side } from './theme';
+import { easeInOut, step } from './theme';
 
-type Enter = 'rise' | 'hold' | 'dissolve';
-type Exit = 'push' | 'hold' | 'cut' | 'arc' | 'line' | 'dissolve' | 'pullback';
-
-/** Direction for each scene, following the "Out" notes in the storyboard. */
-export const sceneMotion: Record<string, { side: Side; enter: Enter; exit: Exit; tilt: number }> = {
-  '02': { side: 'right', enter: 'rise', exit: 'push', tilt: 6 },
-  '03': { side: 'left', enter: 'dissolve', exit: 'hold', tilt: 0 },
-  // The page holds from 03 to 04, so the phone stays on the same side.
-  '04': { side: 'left', enter: 'hold', exit: 'cut', tilt: 0 },
-  '05': { side: 'right', enter: 'hold', exit: 'arc', tilt: 0 },
-  '06': { side: 'left', enter: 'rise', exit: 'line', tilt: 4 },
-  '07': { side: 'right', enter: 'rise', exit: 'dissolve', tilt: 0 },
-  '08': { side: 'left', enter: 'dissolve', exit: 'dissolve', tilt: 0 },
-  '09': { side: 'right', enter: 'rise', exit: 'pullback', tilt: 4 },
-  '10': { side: 'right', enter: 'hold', exit: 'cut', tilt: 0 },
-  '11': { side: 'left', enter: 'hold', exit: 'dissolve', tilt: 0 },
+/**
+ * How each shot arrives, keyed by its first frame.
+ * Shots that show Quran, dua or Esmâ text only use calm moves: morph, dissolve, iris.
+ */
+export type Move = 'cut' | 'iris' | 'whip' | 'up' | 'push' | 'morph' | 'dissolve';
+export const moves: Record<number, Move> = {
+  0: 'cut', 240: 'iris', 390: 'whip',
+  540: 'push', 720: 'morph', 930: 'iris',
+  1080: 'dissolve', 1180: 'dissolve', 1280: 'push',
+  1380: 'whip', 1530: 'up', 1650: 'iris',
+  1800: 'push', 1950: 'up',
+  2100: 'whip', 2220: 'morph', 2290: 'up', 2360: 'dissolve',
+  2460: 'dissolve', 2610: 'dissolve',
+  2760: 'iris', 2860: 'whip', 2940: 'up', 3030: 'push',
+  3120: 'iris', 3240: 'up', 3345: 'dissolve', 3420: 'dissolve',
 };
 
-type ShotMotion = {
-  /** Default: the first capture that exists. sequence: one after another. row: side by side. */
-  mode?: 'sequence' | 'row';
-  /** Camera push on the phone: final scale, and height of the point of interest (0–1). */
-  push?: { scale: number; y: number };
-  /** Where to start in a recording, in seconds. Set when the real capture arrives. */
-  startAt?: number;
-  speed?: number;
-};
+/** Frames in which two shots overlap. */
+export const OVERLAP = 18;
 
-/** Keyed by the shot's first frame. Unlisted shots only follow the scene's slow settle. */
-export const shotMotion: Record<number, ShotMotion> = {
-  240: { push: { scale: 1.08, y: 0.33 } },
-  930: { push: { scale: 1.04, y: 0.5 } },
-  2460: { mode: 'sequence' },
-  2610: { push: { scale: 1.08, y: 0.27 } },
-  2940: { push: { scale: 1.08, y: 0.3 } },
-  3240: { mode: 'row' },
+/** Frame where the app itself turns dark in the theme recording. */
+export const THEME_SWITCH = 3388;
+
+/** Night acts: opening, coloured tajweed, the Umrah journey, theme and close. */
+const night: [number, number][] = [[0, 240], [930, 1080], [2760, 3120], [THEME_SWITCH, 3600]];
+export const isNight = (frame: number) => night.some(([a, b]) => frame >= a && frame < b);
+
+/** 0 = day, 1 = night. Changes across a transition; an iris covers the change itself. */
+export const nightAt = (frame: number) => {
+  for (const [a, b] of night) {
+    for (const [edge, rising] of [[a, true], [b, false]] as const) {
+      if (edge === 0 || edge === 3600 || frame < edge || frame >= edge + OVERLAP) continue;
+      if (moves[edge] === 'iris') return rising ? 0 : 1;
+      const p = step(frame, edge, edge + (edge === THEME_SWITCH ? 7 : OVERLAP), easeInOut);
+      return rising ? p : 1 - p;
+    }
+  }
+  return isNight(frame) ? 1 : 0;
 };

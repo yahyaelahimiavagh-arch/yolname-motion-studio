@@ -41,6 +41,8 @@ const md = `# Launch film – storyboard (P02)
 **Features:** all of F01–F24, from the [locked inventory](../docs/P01-feature-inventory.md).
 **Preview:** open [preview.html](preview.html) in any browser.
 
+> **Draft 1 note:** timing and captions below are used unchanged. At the owner's request, the first full draft uses the existing captures and typographic shots instead of waiting for retakes, and adds night scenes and richer camera moves. Where the action notes below differ, the code in \`src/scenes/\` is current.
+
 ## Capture status
 
 - **Verified, retake needed:** the feature was seen in the 25 December captures; a clean capture is still required.

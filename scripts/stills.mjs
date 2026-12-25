@@ -27,7 +27,7 @@ try {
       for (const [i, frame] of frames.entries()) {
         await renderStill({ serveUrl, composition, frame, output: `${dir}/${String(i).padStart(3, '0')}.png`, puppeteerInstance: browser, scale: 0.5 });
       }
-      const [cols, w] = layout === 'landscape' ? [5, 480] : [10, 240];
+      const [cols, w] = layout === 'landscape' ? [4, 640] : [8, 320];
       const sheet = path(`renders/sheet-${layout}-${set}.png`);
       execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', `${dir}/%03d.png`, '-vf',
         `scale=${w}:-2,tile=${cols}x${Math.ceil(frames.length / cols)}:padding=6:color=gray`, '-frames:v', '1', sheet]);
