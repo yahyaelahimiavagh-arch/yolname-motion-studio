@@ -1,5 +1,15 @@
 # Yolnâme Motion Studio
 
+<p align="center">
+  <a href="https://youtu.be/B5PUO5SFn58"><img src="docs/media/yolname-film-preview.webp" width="300" alt="Short preview of the Yolnâme launch film"></a>
+</p>
+
+<p align="center">
+  <b><a href="https://youtu.be/B5PUO5SFn58">▶ Watch the launch film on YouTube</a></b><br>
+  <a href="https://elahimiavagh.com/yolname/">Download page</a> ·
+  <a href="https://play.google.com/store/apps/details?id=com.elahimiavagh.yolname">Google Play</a>
+</p>
+
 A standalone production workspace for Yolnâme's cinematic product launch film and feature showcases.
 
 ## First production
@@ -42,6 +52,6 @@ Needs Node 20 or newer, with FFmpeg and FFprobe on the PATH. The first render do
 - **Marcellus**, **Roboto** and **Noto Sans Arabic** use the SIL Open Font License 1.1.
 
 ## Status
-P01 and P02 are approved. The owner approved the 3D art direction after a 20-second test. The full 120-second film is built from the owner's existing captures and awaits review. Captures, renders and audio are not in this repository.
+The 120-second launch film is finished and [published on YouTube](https://youtu.be/B5PUO5SFn58). Yolnâme is [available on Google Play](https://play.google.com/store/apps/details?id=com.elahimiavagh.yolname). Original captures, full-size renders and audio are not in this repository; the preview above is a short silent excerpt.
 
 The app source and its deployment must not be modified by this project. Keep personal data, device notifications, credentials, unlicensed media and unpublished assets out of the repository.
