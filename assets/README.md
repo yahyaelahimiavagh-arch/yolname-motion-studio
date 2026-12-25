@@ -1,5 +1,7 @@
 # Capture and asset checklist
 
+> **Superseded for captures:** use the verified list in [docs/P01-capture-manifest.md](../docs/P01-capture-manifest.md). File names 01–16 and recordings 01–07 below are unchanged there.
+
 Capture the actual version downloaded from Google Play. Use the same device resolution, language, theme and font scale for a consistent main set. Prefer full-resolution screenshots and 5–10 second clean recordings without finger overlays, if available. Do not resize or crop originals.
 
 Use airplane mode or Do Not Disturb only if it does not interfere with app features; hide notifications, personal location, names, private notes and account details. Do not commit any private data. This repository currently has no release screenshots.

@@ -1,0 +1,60 @@
+{
+  "fps": 30,
+  "totalFrames": 3600,
+  "language": "tr",
+  "scenes": [
+    { "id": "01", "title": "Brand reveal", "transition": "Light sweep dissolves into the white Home background", "shots": [
+      { "from": 0, "to": 119, "title": "", "sub": "", "action": "Soft gold light crosses a white field; the actual symbol resolves from it. No other objects.", "assets": ["logos/yolname-icon.png"], "features": [], "status": "brand" },
+      { "from": 120, "to": 239, "title": "Yolnâme", "sub": "Manevi yolculuğunuza eşlik eder.", "action": "Symbol moves aside, name appears, then the line. Hold still for the last second.", "assets": ["logos/yolname-logo.svg"], "features": [], "status": "brand" }
+    ]},
+    { "id": "02", "title": "Home", "transition": "Tap on Kitaplar pushes in to the Mushaf", "shots": [
+      { "from": 240, "to": 389, "title": "Gününüz tek ekranda", "sub": "Sıradaki namaz ve kalan süre", "action": "Phone rises into place with a slight tilt, settles flat; slow push toward the next-prayer card.", "assets": ["screenshots/01-home-light.png"], "features": ["F01"], "status": "retake", "ref": "preview-refs/home.jpg" },
+      { "from": 390, "to": 539, "title": "Beş bölüm, tek dokunuş", "sub": "", "action": "Real recording: the five tabs open in turn. Camera stays still.", "assets": ["recordings/01-home-navigation.mp4"], "features": ["F01"], "status": "retake", "ref": "photo_28_2026-12-25_12-05-24.jpg" }
+    ]},
+    { "id": "03", "title": "Quran reading", "transition": "Page holds; only the caption changes", "shots": [
+      { "from": 540, "to": 719, "title": "Kur'an-ı Kerim", "sub": "Medine Mushafı · 604 sayfa", "action": "Phone faces the viewer squarely. Slow zoom to a full, readable page. Nothing overlaps the text.", "assets": ["screenshots/03-quran-mushaf.png"], "features": ["F02"], "status": "retake", "ref": "photo_16_2026-12-25_12-05-24.jpg" },
+      { "from": 720, "to": 929, "title": "Tilaveti âyet âyet izleyin", "sub": "", "action": "Real recording: the app's own highlight moves through the verses. No recitation audio.", "assets": ["recordings/02-quran-reader.mp4"], "features": ["F03"], "status": "retake", "ref": "preview-refs/recitation.jpg" },
+      { "from": 930, "to": 1079, "title": "Renkli tecvid", "sub": "", "action": "A complete page, gentle 4% push. No crop through any line of text.", "assets": ["screenshots/17-quran-full-page.png"], "features": ["F02"], "status": "retake", "ref": "photo_1_2026-12-25_12-05-24.jpg" }
+    ]},
+    { "id": "04", "title": "Understanding and search", "transition": "Clean cut on the search result opening", "shots": [
+      { "from": 1080, "to": 1179, "title": "Türkçe meâl", "sub": "", "action": "Real switch from page to translation view.", "assets": ["recordings/09-translation.mp4", "screenshots/04-quran-translation.png"], "features": ["F04"], "status": "retake", "ref": "photo_15_2026-12-25_12-05-24.jpg" },
+      { "from": 1180, "to": 1279, "title": "Tefsir", "sub": "", "action": "Tafsir open in the reader, title readable. If capture shows it does not open, remove the shot and give its frames to meâl.", "assets": ["screenshots/05-quran-tafsir.png"], "features": ["F05"], "status": "pending" },
+      { "from": 1280, "to": 1379, "title": "Âyetlerin içinde arayın", "sub": "", "action": "Type a word, results appear, open one. Typing is sped up at most 1.5×.", "assets": ["recordings/03-quran-search.mp4", "screenshots/06-quran-search.png"], "features": ["F06"], "status": "pending" }
+    ]},
+    { "id": "05", "title": "Prayer and Qibla", "transition": "Compass arc carries the eye to the next scene", "shots": [
+      { "from": 1380, "to": 1529, "title": "Namaz vakitleri", "sub": "Kalan süreyle birlikte", "note": "Vakitler yaklaşık hesaplanır; resmî takvimle karşılaştırın.", "action": "Slow scroll through the day's times. Note stays on screen for the whole shot.", "assets": ["screenshots/07-prayer-times.png"], "features": ["F07"], "status": "retake", "ref": "photo_20_2026-12-25_12-05-24.jpg" },
+      { "from": 1530, "to": 1649, "title": "Her namaz için ayrı hatırlatma", "sub": "", "action": "One prayer switch is turned on in the real screen.", "assets": ["recordings/04-prayer-settings.mp4", "screenshots/08-prayer-notifications.png"], "features": ["F08"], "status": "pending" },
+      { "from": 1650, "to": 1799, "title": "Kıble pusulası", "sub": "", "action": "Real recording: the marker reaches the centre and the app shows Kıble bulundu.", "assets": ["recordings/08-qibla.mp4", "screenshots/21-qibla-found.png"], "features": ["F11"], "status": "retake", "ref": "photo_21_2026-12-25_12-05-24.jpg" }
+    ]},
+    { "id": "06", "title": "Prayer tracking", "transition": "Progress bar line extends across the frame", "shots": [
+      { "from": 1800, "to": 1949, "title": "Beş vaktinizi işaretleyin", "sub": "", "action": "One prayer is marked and the day's progress grows.", "assets": ["recordings/05-worship-tracking.mp4", "screenshots/09-worship-checklist.png"], "features": ["F09"], "status": "pending" },
+      { "from": 1950, "to": 2099, "title": "Kaza namazlarınızı takip edin", "sub": "", "action": "Calm hold on the make-up list. No celebration effect.", "assets": ["screenshots/10-qada-tracker.png"], "features": ["F10"], "status": "pending" }
+    ]},
+    { "id": "07", "title": "Dhikr", "transition": "Soft dissolve from the name to the dua list", "shots": [
+      { "from": 2100, "to": 2219, "title": "Zikirmatik", "sub": "33, 99 veya serbest hedef", "action": "Real taps from 25 to 33; the ring closes.", "assets": ["recordings/06-dhikr.mp4", "screenshots/11-dhikr-counter.png"], "features": ["F12"], "status": "retake", "ref": "photo_26_2026-12-25_12-05-24.jpg" },
+      { "from": 2220, "to": 2289, "title": "Zikir ve salavatlar", "sub": "", "action": "The library sheet slides up as it does in the app.", "assets": ["screenshots/22-dhikr-library.png"], "features": ["F13"], "status": "retake", "ref": "preview-refs/library.jpg" },
+      { "from": 2290, "to": 2359, "title": "Geçmişiniz gün gün", "sub": "", "action": "Short hold on the day's entries.", "assets": ["screenshots/12-dhikr-history.png"], "features": ["F14"], "status": "pending" },
+      { "from": 2360, "to": 2459, "title": "Esmâü'l-Hüsnâ", "sub": "99 güzel isim", "action": "One name, centred and still. No effects over the Arabic.", "assets": ["screenshots/23-esma.png"], "features": ["F15"], "status": "retake", "ref": "photo_24_2026-12-25_12-05-24.jpg" }
+    ]},
+    { "id": "08", "title": "Duas and Hatim", "transition": "Soft dissolve", "shots": [
+      { "from": 2460, "to": 2609, "title": "56 Nebevî duâ", "sub": "Arapça · Türkçe okunuş · anlam", "action": "List opens the first dua; hold with Arabic and Turkish reading visible.", "assets": ["screenshots/25-dua-list.png", "screenshots/26-dua-reader.png"], "features": ["F16"], "status": "retake", "ref": "photo_13_2026-12-25_12-05-24.jpg" },
+      { "from": 2610, "to": 2759, "title": "Hatim planınızı kurun", "sub": "Günlük hedef ve ilerleme", "action": "Push toward the page progress and daily goal.", "assets": ["screenshots/27-hatim-plan.png"], "features": ["F17"], "status": "retake", "ref": "photo_9_2026-12-25_12-05-24.jpg" }
+    ]},
+    { "id": "09", "title": "Umrah journey", "transition": "Phone moves back to reveal its home screen", "shots": [
+      { "from": 2760, "to": 2859, "title": "Umre yolculuğunuz bir arada", "sub": "", "action": "Trip details with invented sample data only.", "assets": ["screenshots/28-journey.png"], "features": ["F18"], "status": "pending" },
+      { "from": 2860, "to": 2939, "title": "Hazırlık listesi", "sub": "", "action": "Checklist at 5 of 8.", "assets": ["screenshots/29-umrah-checklist.png"], "features": ["F19"], "status": "pending" },
+      { "from": 2940, "to": 3029, "title": "Tavaf ve sa'y sayaçları", "sub": "", "action": "Tawaf counter; short push to the lap number.", "assets": ["screenshots/30-tawaf-counter.png"], "features": ["F20"], "status": "retake", "ref": "preview-refs/tawaf.jpg" },
+      { "from": 3030, "to": 3119, "title": "Umre, hac ve kültür turları", "sub": "Server Turizm", "action": "The three tour cards. No prices or dates.", "assets": ["screenshots/31-home-tours.png"], "features": ["F21"], "status": "retake", "ref": "photo_29_2026-12-25_12-05-24.jpg" }
+    ]},
+    { "id": "10", "title": "Widgets", "transition": "Clean cut", "shots": [
+      { "from": 3120, "to": 3239, "title": "Ana ekranınızda", "sub": "Zikirmatik · Namaz vakitleri · Namaz takibi", "action": "Phone's real home screen with three widgets; slow drift.", "assets": ["screenshots/13-widget.png"], "features": ["F22"], "status": "pending" }
+    ]},
+    { "id": "11", "title": "Languages and themes", "transition": "Dark theme fades into the closing background", "shots": [
+      { "from": 3240, "to": 3344, "title": "Beş dilde", "sub": "Türkçe · English · فارسی · Русский · العربية", "action": "Turkish, English and Arabic Home screens side by side; Arabic keeps its right-to-left layout.", "assets": ["screenshots/14-language-selection.png", "screenshots/38-home-en.png", "screenshots/39-home-ar.png"], "features": ["F23"], "status": "pending" },
+      { "from": 3345, "to": 3419, "title": "Açık ve koyu tema", "sub": "", "action": "Real theme switch; scene lighting follows it once.", "assets": ["recordings/07-language-theme.mp4", "screenshots/02-home-dark.png"], "features": ["F24"], "status": "retake", "ref": "preview-refs/dark.jpg" }
+    ]},
+    { "id": "12", "title": "Call to action", "transition": "End on a still frame", "shots": [
+      { "from": 3420, "to": 3599, "title": "Yolnâme", "sub": "Google Play'den indirin", "action": "Logo and official Google Play badge. All movement ends by frame 3479; hold for four seconds.", "assets": ["logos/yolname-logo.svg", "store/google-play-badge.png"], "features": [], "status": "brand" }
+    ]}
+  ]
+}
