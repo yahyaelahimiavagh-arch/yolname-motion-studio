@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+.cache/
+coverage/
+.env
+.env.*
+!.env.example
+renders/*
+!renders/.gitkeep
+*.log
+.DS_Store
